@@ -4,9 +4,11 @@ import no.entur.shared.mobility.to.ref.config.TransportOperator.BASIM_BIKE
 import no.entur.shared.mobility.to.ref.config.TransportOperator.EVIE_SCOOTERS_NO_DEPOSIT
 import no.entur.shared.mobility.to.ref.config.TransportOperator.EZIO_SCOOTERS_OPERATOR_DEPOSIT_HIGHER_THAN_TOTAL_PRICE
 import no.entur.shared.mobility.to.ref.config.bikeOperators
+import no.entur.shared.mobility.to.ref.config.vehicleByOperator
 import no.entur.shared.mobility.to.ref.tomp150.data.leg
 import no.entur.shared.mobility.to.ref.tomp150.data.legWithHighDepositAmount
 import no.entur.shared.mobility.to.ref.tomp150.data.legWithoutDeposit
+import no.entur.shared.mobility.to.ref.tomp150.data.withVehicle
 import no.entur.shared.mobility.to.ref.tomp150.dto.Leg
 import no.entur.shared.mobility.to.ref.tomp150.dto.LegEvent
 import no.entur.shared.mobility.to.ref.tomp150.dto.LegState
@@ -69,8 +71,7 @@ class TripExecutionService(
                     LegEvent.Event.FINISH -> OffsetDateTime.now().plusMinutes(12)
                     else -> null
                 },
-            asset = legEvent.asset,
-        )
+        ).withVehicle(vehicleByOperator.getValue(addressedTo!!))
     }
 
     fun legsIdGet(
@@ -88,6 +89,6 @@ class TripExecutionService(
                 in bikeOperators -> leg
                 else -> throw NotImplementedError()
             }
-        return leg.copy(id = id)
+        return leg.copy(id = id).withVehicle(vehicleByOperator.getValue(addressedTo!!))
     }
 }
