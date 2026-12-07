@@ -17,6 +17,7 @@
         "vehicle_type_id": "YEV:VehicleType:evie_scooter",
         "last_reported": 1.730293002E9,
         "current_range_meters": 52800.0,
+        "current_fuel_percent": 0.66,
         "pricing_plan_id": "YEV:PricingPlan:plan-scooter-196"
       }
     ]
