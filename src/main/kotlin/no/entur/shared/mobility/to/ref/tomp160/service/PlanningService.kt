@@ -3,13 +3,14 @@ package no.entur.shared.mobility.to.ref.tomp160.service
 import no.entur.shared.mobility.to.ref.config.TransportOperator.EVIE_SCOOTERS_NO_DEPOSIT
 import no.entur.shared.mobility.to.ref.config.TransportOperator.EZIO_SCOOTERS_OPERATOR_DEPOSIT_HIGHER_THAN_TOTAL_PRICE
 import no.entur.shared.mobility.to.ref.config.bikeOperators
-import no.entur.shared.mobility.to.ref.tomp160.data.asset
+import no.entur.shared.mobility.to.ref.config.vehicleByOperator
 import no.entur.shared.mobility.to.ref.tomp160.data.booking
 import no.entur.shared.mobility.to.ref.tomp160.data.bookingHigherDepositAmountThanTotalAmount
 import no.entur.shared.mobility.to.ref.tomp160.data.bookingWithoutDeposit
 import no.entur.shared.mobility.to.ref.tomp160.data.finalFare
 import no.entur.shared.mobility.to.ref.tomp160.data.leg
-import no.entur.shared.mobility.to.ref.tomp160.dto.AssetProperties
+import no.entur.shared.mobility.to.ref.tomp160.data.legIdOf
+import no.entur.shared.mobility.to.ref.tomp160.data.withVehicle
 import no.entur.shared.mobility.to.ref.tomp160.dto.Booking
 import no.entur.shared.mobility.to.ref.tomp160.dto.LegState
 import no.entur.shared.mobility.to.ref.tomp160.dto.OneStopBookingRequest
@@ -17,7 +18,6 @@ import no.entur.shared.mobility.to.ref.tomp160.dto.Planning
 import no.entur.shared.mobility.to.ref.tomp160.dto.PlanningRequest
 import org.springframework.stereotype.Service
 import java.time.OffsetDateTime
-import java.util.UUID
 
 @Service("PlanningServiceTomp160")
 class PlanningService(
@@ -31,9 +31,6 @@ class PlanningService(
         addressedTo: String?,
         planningRequest: PlanningRequest?,
     ): Planning {
-        // If extraInfo.vehicleCode is present this should be used to find the corresponding assetId/vehicleId/bike_id
-        val extraInfo = planningRequest?.from?.extraInfo
-
         val booking =
             when (addressedTo) {
                 EVIE_SCOOTERS_NO_DEPOSIT -> bookingWithoutDeposit
@@ -43,34 +40,11 @@ class PlanningService(
                 else -> throw NotImplementedError()
             }
 
-        val bookingWithNewData =
-            booking.copy(
-                legs =
-                    booking.legs?.map { leg ->
-                        leg.copy(
-                            asset =
-                                leg.asset?.copy(
-                                    id = "1234",
-                                    stateOfCharge = 50,
-                                    overriddenProperties =
-                                        AssetProperties(
-                                            meta = extraInfo,
-                                        ),
-                                ) ?: no.entur.shared.mobility.to.ref.tomp160.dto.Asset(
-                                    id = "1234",
-                                    stateOfCharge = 50,
-                                    overriddenProperties =
-                                        AssetProperties(
-                                            meta = extraInfo,
-                                        ),
-                                ),
-                        )
-                    },
-            )
+        val vehicle = vehicleByOperator.getValue(addressedTo!!)
 
         return Planning(
             validUntil = OffsetDateTime.now().plusMinutes(5),
-            options = listOf(bookingWithNewData),
+            options = listOf(booking.copy(legs = booking.legs?.map { it.withVehicle(vehicle) })),
         )
     }
 
@@ -86,24 +60,20 @@ class PlanningService(
             when (addressedTo) {
                 EVIE_SCOOTERS_NO_DEPOSIT -> bookingWithoutDeposit
                 EZIO_SCOOTERS_OPERATOR_DEPOSIT_HIGHER_THAN_TOTAL_PRICE -> bookingHigherDepositAmountThanTotalAmount
-                in bikeOperators -> {
-                    val notStartedLeg = leg.copy(state = LegState.NOT_STARTED)
-                    val bikeBooking = booking.copy(legs = listOf(notStartedLeg))
-                    eventScheduler160.addTakeBikeMessage(bikeBooking.id!!, notStartedLeg.id!!, addressedTo!!)
-                    bikeBooking
-                }
-
+                in bikeOperators -> booking.copy(legs = listOf(leg.copy(state = LegState.NOT_STARTED)))
                 else -> throw NotImplementedError()
             }
+
+        val vehicle = vehicleByOperator.getValue(addressedTo!!)
+        // Any requested asset (or station) books the operator's GBFS vehicle; the response always carries its real data.
+
+        if (addressedTo in bikeOperators) {
+            eventScheduler160.addTakeBikeMessage(booking.id!!, legIdOf(booking.id), addressedTo)
+        }
+
         return booking.copy(
             customer = oneStopBookingRequest!!.customer,
-            legs =
-                booking.legs?.map { leg ->
-                    leg.copy(
-                        asset =
-                            asset.copy(id = oneStopBookingRequest.useAssets?.first() ?: UUID.randomUUID().toString()),
-                    )
-                },
+            legs = booking.legs?.map { it.withVehicle(vehicle).copy(id = legIdOf(booking.id!!)) },
         )
     }
 }

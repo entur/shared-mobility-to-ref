@@ -16,27 +16,6 @@ class MetaProvider(
     @Value("\${baseUrl}")
     val baseUrl: String,
 ) {
-    fun allEndpointImplementations() =
-        listOf(
-            EndpointImplementation(
-                version = "1.5.0",
-                baseUrl = baseUrl,
-                endpoints =
-                    listOf(
-                        Endpoint(method = GET, path = EndpointType.OPERATOR_META_GET.path, status = Status.IMPLEMENTED),
-                        Endpoint(method = POST, path = EndpointType.PLANNING_OFFERS_POST.path, status = Status.IMPLEMENTED),
-                        Endpoint(method = POST, path = EndpointType.BOOKINGS_ONE_STOP_POST.path, status = Status.IMPLEMENTED),
-                        Endpoint(method = POST, path = EndpointType.LEGS_ID_EVENTS_POST.path, status = Status.IMPLEMENTED),
-                        Endpoint(method = GET, path = EndpointType.BOOKINGS_ID_GET.path, status = Status.IMPLEMENTED),
-                        Endpoint(method = GET, path = EndpointType.LEGS_ID_GET.path, status = Status.IMPLEMENTED),
-                        Endpoint(method = POST, path = EndpointType.SUPPORT_POST.path, status = Status.IMPLEMENTED),
-                        Endpoint(method = GET, path = EndpointType.SUPPORT_ID_STATUS_GET.path, status = Status.NOT_IMPLEMENTED),
-                    ),
-                scenarios = listOf(),
-                processIdentifiers = ProcessIdentifiers(listOf(), listOf(), listOf(), listOf(), listOf(), listOf(), listOf()),
-            ),
-        )
-
     fun bikeOperatorEndpointImplementations() =
         listOf(
             EndpointImplementation(
@@ -73,7 +52,7 @@ class MetaProvider(
                         ),
                         Endpoint(method = GET, path = EndpointType.LEGS_ID_GET.path, status = Status.IMPLEMENTED),
                         Endpoint(method = GET, path = EndpointType.OPERATOR_META_GET.path, status = Status.IMPLEMENTED),
-                        Endpoint(method = GET, path = EndpointType.PAYMENT_JOURNAL_ENTRY_GET.path, status = Status.IMPLEMENTED),
+                        Endpoint(method = POST, path = EndpointType.PLANNING_OFFERS_POST.path, status = Status.IMPLEMENTED),
                     ),
                 scenarios = listOf(),
                 processIdentifiers = ProcessIdentifiers(listOf(), listOf(), listOf(), listOf(), listOf(), listOf(), listOf()),
@@ -122,7 +101,7 @@ class MetaProvider(
                         ),
                         Endpoint(method = GET, path = EndpointType.LEGS_ID_GET.path, status = Status.IMPLEMENTED),
                         Endpoint(method = GET, path = EndpointType.OPERATOR_META_GET.path, status = Status.IMPLEMENTED),
-                        Endpoint(method = GET, path = EndpointType.PAYMENT_JOURNAL_ENTRY_GET.path, status = Status.IMPLEMENTED),
+                        Endpoint(method = POST, path = EndpointType.PLANNING_OFFERS_POST.path, status = Status.IMPLEMENTED),
                         Endpoint(method = POST, path = EndpointType.SUPPORT_POST.path, status = Status.IMPLEMENTED),
                     ),
                 scenarios = listOf(),
