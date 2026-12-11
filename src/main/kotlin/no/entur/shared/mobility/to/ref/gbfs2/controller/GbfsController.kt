@@ -1,114 +1,132 @@
 package no.entur.shared.mobility.to.ref.gbfs2.controller
 
 import io.swagger.v3.oas.annotations.Hidden
+import java.io.FileNotFoundException
+import no.entur.shared.mobility.to.ref.gbfs2.dto.FreeBikeStatusResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.GbfsFeedsResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.GbfsManifest
+import no.entur.shared.mobility.to.ref.gbfs2.dto.GeofencingZonesResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.StationInformationResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.StationStatusResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.SystemAlertsResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.SystemHoursResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.SystemInformationResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.SystemPricingPlansResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.SystemRegionsResponse
+import no.entur.shared.mobility.to.ref.gbfs2.dto.VehicleTypesResponse
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
-import java.io.FileNotFoundException
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.module.kotlin.readValue
 
 @RestController
 @RequestMapping("mobility/v2/gbfs")
-class GbfsController {
+class GbfsController(private val objectMapper: ObjectMapper) {
     @Value("\${baseUrl}")
     val baseUrl: String = "https://api.dev.entur.io/shared-mobility-to-ref/v1"
 
     @GetMapping(produces = ["application/json"])
     @Hidden
-    fun gbfs(): String = getFile("gbfs.json").replace("BASE_URL", baseUrl)
+    fun gbfs(): GbfsManifest = getJson("gbfs.json")
 
     @GetMapping("/v2/eziotrondheim/free_bike_status", produces = ["application/json"])
     @Hidden
-    fun eziotrondheimFreeBikeStatus(): String = getFile("eziotrondheim-free_bike_status.json")
+    fun eziotrondheimFreeBikeStatus(): FreeBikeStatusResponse = getJson("eziotrondheim-free_bike_status.json")
 
     @GetMapping("/v2/eziotrondheim/gbfs", produces = ["application/json"])
     @Hidden
-    fun eziotrondheimGbfs(): String = getFile("eziotrondheim-gbfs.json").replace("BASE_URL", baseUrl)
+    fun eziotrondheimGbfs(): GbfsFeedsResponse = getJson("eziotrondheim-gbfs.json")
 
     @GetMapping("/v2/eziotrondheim/geofencing_zones", produces = ["application/json"])
     @Hidden
-    fun eziotrondheimGeofencingZones(): String = getFile("eziotrondheim-geofencing_zones.json")
+    fun eziotrondheimGeofencingZones(): GeofencingZonesResponse = getJson("eziotrondheim-geofencing_zones.json")
 
     @GetMapping("/v2/eziotrondheim/station_information", produces = ["application/json"])
     @Hidden
-    fun eziotrondheimStationInformation(): String = getFile("eziotrondheim-station_information.json")
+    fun eziotrondheimStationInformation(): StationInformationResponse = getJson("eziotrondheim-station_information.json")
 
     @GetMapping("/v2/eziotrondheim/system_hours", produces = ["application/json"])
     @Hidden
-    fun eziotrondheimSystemHours(): String = getFile("eziotrondheim-system_hours.json")
+    fun eziotrondheimSystemHours(): SystemHoursResponse = getJson("eziotrondheim-system_hours.json")
 
     @GetMapping("/v2/eziotrondheim/system_information", produces = ["application/json"])
     @Hidden
-    fun eziotrondheimSystemInformation(): String = getFile("eziotrondheim-system_information.json")
+    fun eziotrondheimSystemInformation(): SystemInformationResponse = getJson("eziotrondheim-system_information.json")
 
     @GetMapping("/v2/eziotrondheim/system_pricing_plans", produces = ["application/json"])
     @Hidden
-    fun eziotrondheimSystemPricingPlans(): String = getFile("eziotrondheim-system_pricing_plans.json")
+    fun eziotrondheimSystemPricingPlans(): SystemPricingPlansResponse = getJson("eziotrondheim-system_pricing_plans.json")
 
     @GetMapping("/v2/eziotrondheim/vehicle_types", produces = ["application/json"])
     @Hidden
-    fun eziotrondheimVehicleTypes(): String = getFile("eziotrondheim-vehicle_types.json")
+    fun eziotrondheimVehicleTypes(): VehicleTypesResponse = getJson("eziotrondheim-vehicle_types.json")
 
     @GetMapping("/v2/basimbysykkel/gbfs", produces = ["application/json"])
     @Hidden
-    fun basimbysykkelGbfs(): String = getFile("basimbysykkel-gbfs.json").replace("BASE_URL", baseUrl)
+    fun basimbysykkelGbfs(): GbfsFeedsResponse = getJson("basimbysykkel-gbfs.json")
 
     @GetMapping("/v2/basimbysykkel/station_information", produces = ["application/json"])
     @Hidden
-    fun basimbysykkelStationInformation(): String = getFile("basimbysykkel-station_information.json")
+    fun basimbysykkelStationInformation(): StationInformationResponse = getJson("basimbysykkel-station_information.json")
 
     @GetMapping("/v2/basimbysykkel/station_status", produces = ["application/json"])
     @Hidden
-    fun basimbysykkelStationStatus(): String = getFile("basimbysykkel-station_status.json")
+    fun basimbysykkelStationStatus(): StationStatusResponse = getJson("basimbysykkel-station_status.json")
 
     @GetMapping("/v2/basimbysykkel/system_information", produces = ["application/json"])
     @Hidden
-    fun basimbysykkelSystemInformation(): String = getFile("basimbysykkel-system_information.json")
+    fun basimbysykkelSystemInformation(): SystemInformationResponse = getJson("basimbysykkel-system_information.json")
 
     @GetMapping("/v2/basimbysykkel/system_pricing_plans", produces = ["application/json"])
     @Hidden
-    fun basimbysykkelSystemPricingPlans(): String = getFile("basimbysykkel-system_pricing_plans.json")
+    fun basimbysykkelSystemPricingPlans(): SystemPricingPlansResponse = getJson("basimbysykkel-system_pricing_plans.json")
 
     @GetMapping("/v2/basimbysykkel/vehicle_types", produces = ["application/json"])
     @Hidden
-    fun basimbysykkelVehicleTypes(): String = getFile("basimbysykkel-vehicle_types.json")
+    fun basimbysykkelVehicleTypes(): VehicleTypesResponse = getJson("basimbysykkel-vehicle_types.json")
 
     @GetMapping("/v2/basimbysykkel/free_bike_status", produces = ["application/json"])
     @Hidden
-    fun basimbysykkelFreeBikeStatus(): String = getFile("basimbysykkel-free_bike_status.json")
+    fun basimbysykkelFreeBikeStatus(): FreeBikeStatusResponse = getJson("basimbysykkel-free_bike_status.json")
 
     @GetMapping("/v2/evietrondheim/free_bike_status", produces = ["application/json"])
     @Hidden
-    fun evietrondheimFreeBikeStatus(): String = getFile("evietrondheim-free_bike_status.json")
+    fun evietrondheimFreeBikeStatus(): FreeBikeStatusResponse = getJson("evietrondheim-free_bike_status.json")
 
     @GetMapping("/v2/evietrondheim/gbfs", produces = ["application/json"])
     @Hidden
-    fun evietrondheimGbfs(): String = getFile("evietrondheim-gbfs.json").replace("BASE_URL", baseUrl)
+    fun evietrondheimGbfs(): GbfsFeedsResponse = getJson("evietrondheim-gbfs.json")
 
     @GetMapping("/v2/evietrondheim/geofencing_zones", produces = ["application/json"])
     @Hidden
-    fun evietrondheimGeofencingZones(): String = getFile("evietrondheim-geofencing_zones.json")
+    fun evietrondheimGeofencingZones(): GeofencingZonesResponse = getJson("evietrondheim-geofencing_zones.json")
 
     @GetMapping("/v2/evietrondheim/system_alerts", produces = ["application/json"])
     @Hidden
-    fun evietrondheimSystemAlerts(): String = getFile("evietrondheim-system_alerts.json")
+    fun evietrondheimSystemAlerts(): SystemAlertsResponse = getJson("evietrondheim-system_alerts.json")
 
     @GetMapping("/v2/evietrondheim/system_information", produces = ["application/json"])
     @Hidden
-    fun evietrondheimSystemInformation(): String = getFile("evietrondheim-system_information.json")
+    fun evietrondheimSystemInformation(): SystemInformationResponse = getJson("evietrondheim-system_information.json")
 
     @GetMapping("/v2/evietrondheim/system_pricing_plans", produces = ["application/json"])
     @Hidden
-    fun evietrondheimSystemPricingPlans(): String = getFile("evietrondheim-system_pricing_plans.json")
+    fun evietrondheimSystemPricingPlans(): SystemPricingPlansResponse = getJson("evietrondheim-system_pricing_plans.json")
 
     @GetMapping("/v2/evietrondheim/system_regions", produces = ["application/json"])
     @Hidden
-    fun evietrondheimSystemRegions(): String = getFile("evietrondheim-system_regions.json")
+    fun evietrondheimSystemRegions(): SystemRegionsResponse = getJson("evietrondheim-system_regions.json")
 
     @GetMapping("/v2/evietrondheim/vehicle_types", produces = ["application/json"])
     @Hidden
-    fun evietrondheimVehicleTypes(): String = getFile("evietrondheim-vehicle_types.json")
+    fun evietrondheimVehicleTypes(): VehicleTypesResponse = getJson("evietrondheim-vehicle_types.json")
+
+    private inline fun <reified T> getJson(fileName: String): T {
+        return objectMapper.readValue(getFile(fileName))
+    }
 
     private fun getFile(fileName: String): String =
-        this::class.java.getResource("/gbfs/$fileName")?.readText() ?: throw FileNotFoundException()
+        this::class.java.getResource("/gbfs/$fileName")?.readText()?.replace("BASE_URL", baseUrl) ?: throw FileNotFoundException()
 }
