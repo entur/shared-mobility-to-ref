@@ -1,9 +1,9 @@
 package no.entur.shared.mobility.to.ref.tomp150.service
 
+import java.time.OffsetDateTime
 import no.entur.shared.mobility.to.ref.tomp150.dto.SupportRequest
 import no.entur.shared.mobility.to.ref.tomp150.dto.SupportStatus
 import org.springframework.stereotype.Service
-import java.time.OffsetDateTime
 
 @Service("SupportServiceTomp150")
 class SupportService {

@@ -1,12 +1,12 @@
 package no.entur.shared.mobility.to.ref.tomp150.service
 
+import java.time.OffsetDateTime
+import java.util.concurrent.ConcurrentHashMap
 import no.entur.shared.mobility.to.ref.client.SharedMobilityRouterClient
 import no.entur.shared.mobility.to.ref.tomp150.dto.LegEvent
 import no.entur.shared.mobility.to.ref.tomp150.dto.Notification
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
-import java.time.OffsetDateTime
-import java.util.concurrent.ConcurrentHashMap
 
 @Service
 class EventScheduler150(
@@ -24,10 +24,8 @@ class EventScheduler150(
             when (scheduledLegAction.type) {
                 ScheduledLegActionType.TAKE_MESSAGE -> handleTakeBikeMessage(scheduledLegAction)
                 ScheduledLegActionType.SET_IN_USE -> handleSetInUse(scheduledLegAction)
-
                 ScheduledLegActionType.PARKING_WARNING -> handleParkingWarning(scheduledLegAction)
                 ScheduledLegActionType.FULL_STATION_MESSAGE -> handleFullStationMessage(scheduledLegAction)
-
                 ScheduledLegActionType.FINISH -> handleFinish(scheduledLegAction)
             }
         }

@@ -1,5 +1,7 @@
 package no.entur.shared.mobility.to.ref.tomp150.data
 
+import java.time.OffsetDateTime
+import java.util.UUID
 import no.entur.shared.mobility.to.ref.tomp150.dto.Booking
 import no.entur.shared.mobility.to.ref.tomp150.dto.BookingState
 import no.entur.shared.mobility.to.ref.tomp150.dto.Coordinates
@@ -7,8 +9,6 @@ import no.entur.shared.mobility.to.ref.tomp150.dto.Customer
 import no.entur.shared.mobility.to.ref.tomp150.dto.Fare
 import no.entur.shared.mobility.to.ref.tomp150.dto.FarePart
 import no.entur.shared.mobility.to.ref.tomp150.dto.Place
-import java.time.OffsetDateTime
-import java.util.UUID
 
 val booking
     get() =

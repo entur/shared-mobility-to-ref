@@ -7,13 +7,13 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
 import io.mockk.verify
+import java.time.OffsetDateTime
+import java.util.concurrent.ConcurrentHashMap
 import no.entur.shared.mobility.to.ref.client.SharedMobilityRouterClient
 import no.entur.shared.mobility.to.ref.tomp160.dto.LegEvent
 import no.entur.shared.mobility.to.ref.tomp160.dto.Notification
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.OffsetDateTime
-import java.util.concurrent.ConcurrentHashMap
 
 class EventScheduler160Test {
     private val sharedMobilityRouterClient: SharedMobilityRouterClient = mockk(relaxed = true)

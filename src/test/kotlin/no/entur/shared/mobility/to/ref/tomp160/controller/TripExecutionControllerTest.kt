@@ -1,13 +1,13 @@
 package no.entur.shared.mobility.to.ref.tomp160.controller
 
+import java.time.OffsetDateTime
+import java.util.UUID
 import no.entur.shared.mobility.to.ref.Application
 import no.entur.shared.mobility.to.ref.config.TransportOperator
 import no.entur.shared.mobility.to.ref.tomp160.dto.LegEvent
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
-import java.time.OffsetDateTime
-import java.util.UUID
 
 @SpringBootTest(classes = [Application::class], webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class TripExecutionControllerTest {

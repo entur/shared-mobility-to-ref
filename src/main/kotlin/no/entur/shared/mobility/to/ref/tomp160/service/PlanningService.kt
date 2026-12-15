@@ -1,5 +1,7 @@
 package no.entur.shared.mobility.to.ref.tomp160.service
 
+import java.time.OffsetDateTime
+import java.util.UUID
 import no.entur.shared.mobility.to.ref.config.TransportOperator.EVIE_SCOOTERS_NO_DEPOSIT
 import no.entur.shared.mobility.to.ref.config.TransportOperator.EZIO_SCOOTERS_OPERATOR_DEPOSIT_HIGHER_THAN_TOTAL_PRICE
 import no.entur.shared.mobility.to.ref.config.bikeOperators
@@ -7,7 +9,6 @@ import no.entur.shared.mobility.to.ref.tomp160.data.asset
 import no.entur.shared.mobility.to.ref.tomp160.data.booking
 import no.entur.shared.mobility.to.ref.tomp160.data.bookingHigherDepositAmountThanTotalAmount
 import no.entur.shared.mobility.to.ref.tomp160.data.bookingWithoutDeposit
-import no.entur.shared.mobility.to.ref.tomp160.data.finalFare
 import no.entur.shared.mobility.to.ref.tomp160.data.leg
 import no.entur.shared.mobility.to.ref.tomp160.dto.AssetProperties
 import no.entur.shared.mobility.to.ref.tomp160.dto.Booking
@@ -16,8 +17,6 @@ import no.entur.shared.mobility.to.ref.tomp160.dto.OneStopBookingRequest
 import no.entur.shared.mobility.to.ref.tomp160.dto.Planning
 import no.entur.shared.mobility.to.ref.tomp160.dto.PlanningRequest
 import org.springframework.stereotype.Service
-import java.time.OffsetDateTime
-import java.util.UUID
 
 @Service("PlanningServiceTomp160")
 class PlanningService(
@@ -39,7 +38,6 @@ class PlanningService(
                 EVIE_SCOOTERS_NO_DEPOSIT -> bookingWithoutDeposit
                 EZIO_SCOOTERS_OPERATOR_DEPOSIT_HIGHER_THAN_TOTAL_PRICE -> bookingHigherDepositAmountThanTotalAmount
                 in bikeOperators -> booking
-
                 else -> throw NotImplementedError()
             }
 
@@ -84,8 +82,14 @@ class PlanningService(
     ): Booking {
         val booking =
             when (addressedTo) {
-                EVIE_SCOOTERS_NO_DEPOSIT -> bookingWithoutDeposit
-                EZIO_SCOOTERS_OPERATOR_DEPOSIT_HIGHER_THAN_TOTAL_PRICE -> bookingHigherDepositAmountThanTotalAmount
+                EVIE_SCOOTERS_NO_DEPOSIT -> {
+                    bookingWithoutDeposit
+                }
+
+                EZIO_SCOOTERS_OPERATOR_DEPOSIT_HIGHER_THAN_TOTAL_PRICE -> {
+                    bookingHigherDepositAmountThanTotalAmount
+                }
+
                 in bikeOperators -> {
                     val notStartedLeg = leg.copy(state = LegState.NOT_STARTED)
                     val bikeBooking = booking.copy(legs = listOf(notStartedLeg))
@@ -93,7 +97,9 @@ class PlanningService(
                     bikeBooking
                 }
 
-                else -> throw NotImplementedError()
+                else -> {
+                    throw NotImplementedError()
+                }
             }
         return booking.copy(
             customer = oneStopBookingRequest!!.customer,

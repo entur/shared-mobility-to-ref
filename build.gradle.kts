@@ -23,6 +23,7 @@ plugins {
     id("io.spring.dependency-management") version "1.1.7"
     kotlin("jvm") version "2.4.21"
     kotlin("plugin.spring") version "2.4.21"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
     id("org.openapi.generator") version "7.26.0"
 }
 
@@ -96,12 +97,32 @@ tasks.withType<KotlinCompile> {
 }
 
 val generatedSources = file("$projectDir/build/generated-sources")
+
 sourceSets.main { kotlin.srcDir(generatedSources) }
 val swaggerSpecLocation = "$projectDir/src/main/resources/swagger-spec"
 val modelPackageTomp150 = "no.entur.shared.mobility.to.ref.tomp150.dto"
 val apiPackageTomp150 = "no.entur.shared.mobility.to.ref.tomp150.controller"
 val modelPackageTomp160 = "no.entur.shared.mobility.to.ref.tomp160.dto"
 val apiPackageTomp160 = "no.entur.shared.mobility.to.ref.tomp160.controller"
+
+val modelPackageTomp150Directory = file("$projectDir/src/main/kotlin/" + modelPackageTomp150.replace('.', '/'))
+val modelPackageTomp160Directory = file("$projectDir/src/main/kotlin/" + modelPackageTomp160.replace('.', '/'))
+
+ktlint {
+    version = "2.0.0"
+    debug = true
+    verbose = true
+    println(generatedSources.path)
+    println(modelPackageTomp150Directory.path)
+    println(modelPackageTomp160Directory.path)
+    filter {
+        exclude {
+            it.file.path.contains(generatedSources.path) ||
+                it.file.path.contains(modelPackageTomp150Directory.path) ||
+                it.file.path.contains(modelPackageTomp160Directory.path)
+        }
+    }
+}
 
 val configOptionsTomp =
     mapOf(
@@ -170,8 +191,28 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
-tasks.named("compileKotlin") {
+tasks.register("codegen") {
     dependsOn(":buildTomp150Models", ":buildTomp160Models", ":buildTomp150", ":buildTomp160")
+}
+
+tasks.named("runKtlintFormatOverMainSourceSet") {
+    dependsOn(":codegen")
+}
+tasks.named("runKtlintFormatOverTestSourceSet") {
+    dependsOn(":codegen")
+}
+tasks.named("runKtlintCheckOverMainSourceSet") {
+    dependsOn("runKtlintFormatOverMainSourceSet")
+}
+tasks.named("runKtlintCheckOverTestSourceSet") {
+    dependsOn("runKtlintFormatOverTestSourceSet")
+}
+tasks.named("runKtlintCheckOverKotlinScripts") {
+    dependsOn("runKtlintFormatOverKotlinScripts")
+}
+
+tasks.named("compileKotlin") {
+    dependsOn(":codegen")
 }
 
 tasks.register("fetchSecrets") {

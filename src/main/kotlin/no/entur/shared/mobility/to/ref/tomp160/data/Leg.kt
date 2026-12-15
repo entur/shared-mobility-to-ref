@@ -1,9 +1,9 @@
 package no.entur.shared.mobility.to.ref.tomp160.data
 
-import no.entur.shared.mobility.to.ref.tomp160.dto.Leg
-import no.entur.shared.mobility.to.ref.tomp160.dto.LegState
 import java.time.OffsetDateTime
 import java.util.UUID
+import no.entur.shared.mobility.to.ref.tomp160.dto.Leg
+import no.entur.shared.mobility.to.ref.tomp160.dto.LegState
 
 val leg
     get() =

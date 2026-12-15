@@ -2,10 +2,10 @@ package no.entur.shared.mobility.to.ref.tomp150.service
 
 import io.kotest.assertions.throwables.shouldThrow
 import io.mockk.mockk
+import java.time.OffsetDateTime
 import no.entur.shared.mobility.to.ref.config.TransportOperator.BASIM_BIKE
 import no.entur.shared.mobility.to.ref.tomp150.dto.LegEvent
 import org.junit.jupiter.api.Test
-import java.time.OffsetDateTime
 
 class TripExecutionServiceTest {
     private val scheduler: EventScheduler150 = mockk(relaxed = true)
