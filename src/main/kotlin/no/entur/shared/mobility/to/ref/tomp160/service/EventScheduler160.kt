@@ -1,12 +1,12 @@
 package no.entur.shared.mobility.to.ref.tomp160.service
 
+import java.time.OffsetDateTime
+import java.util.concurrent.ConcurrentHashMap
 import no.entur.shared.mobility.to.ref.client.SharedMobilityRouterClient
 import no.entur.shared.mobility.to.ref.tomp160.dto.LegEvent
 import no.entur.shared.mobility.to.ref.tomp160.dto.Notification
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
-import java.time.OffsetDateTime
-import java.util.concurrent.ConcurrentHashMap
 
 @Service
 class EventScheduler160(

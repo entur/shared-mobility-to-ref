@@ -4,12 +4,12 @@ import io.kotest.matchers.maps.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.mockk.mockk
 import io.mockk.verify
+import java.time.OffsetDateTime
+import java.util.concurrent.ConcurrentHashMap
 import no.entur.shared.mobility.to.ref.client.SharedMobilityRouterClient
 import no.entur.shared.mobility.to.ref.tomp150.dto.LegEvent
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.time.OffsetDateTime
-import java.util.concurrent.ConcurrentHashMap
 
 class EventScheduler150Test {
     private val sharedMobilityRouterClient: SharedMobilityRouterClient = mockk(relaxed = true)

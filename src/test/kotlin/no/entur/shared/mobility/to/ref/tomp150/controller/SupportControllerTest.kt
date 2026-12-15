@@ -1,12 +1,12 @@
 package no.entur.shared.mobility.to.ref.tomp150.controller
 
+import java.util.UUID
 import no.entur.shared.mobility.to.ref.Application
 import no.entur.shared.mobility.to.ref.config.TransportOperator
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
-import java.util.UUID
 
 @SpringBootTest(classes = [Application::class], webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class SupportControllerTest {

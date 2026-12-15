@@ -1,5 +1,7 @@
 package no.entur.shared.mobility.to.ref.tomp160.service
 
+import java.time.OffsetDateTime
+import kotlin.random.Random
 import no.entur.shared.mobility.to.ref.config.TransportOperator.BASIM_BIKE
 import no.entur.shared.mobility.to.ref.config.TransportOperator.EVIE_SCOOTERS_NO_DEPOSIT
 import no.entur.shared.mobility.to.ref.config.TransportOperator.EZIO_SCOOTERS_OPERATOR_DEPOSIT_HIGHER_THAN_TOTAL_PRICE
@@ -11,8 +13,6 @@ import no.entur.shared.mobility.to.ref.tomp160.dto.Leg
 import no.entur.shared.mobility.to.ref.tomp160.dto.LegEvent
 import no.entur.shared.mobility.to.ref.tomp160.dto.LegState
 import org.springframework.stereotype.Service
-import java.time.OffsetDateTime
-import kotlin.random.Random
 
 @Service("TripExecutionServiceTomp160")
 class TripExecutionService(
