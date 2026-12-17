@@ -1,5 +1,6 @@
 package no.entur.shared.mobility.to.ref.tomp160.data
 
+import no.entur.shared.mobility.to.ref.config.OperatorVehicle
 import no.entur.shared.mobility.to.ref.tomp160.dto.Booking
 import no.entur.shared.mobility.to.ref.tomp160.dto.BookingState
 import no.entur.shared.mobility.to.ref.tomp160.dto.Coordinates
@@ -14,7 +15,6 @@ val booking
     get() =
         Booking(
             id = UUID.randomUUID().toString(),
-            from = place,
             customer = Customer(id = "A0-123456"),
             state = BookingState.CONFIRMED,
             legs = listOf(leg),
@@ -29,7 +29,6 @@ val bookingWithoutDeposit
     get() =
         Booking(
             id = UUID.randomUUID().toString(),
-            from = place,
             customer = Customer(id = "A0-123456"),
             state = BookingState.CONFIRMED,
             legs = listOf(legWithoutDeposit),
@@ -44,7 +43,6 @@ val bookingHigherDepositAmountThanTotalAmount
     get() =
         Booking(
             id = UUID.randomUUID().toString(),
-            from = place,
             customer = Customer(id = "A0-123456"),
             state = BookingState.CONFIRMED,
             legs = listOf(legWithHighDepositAmount),
@@ -69,26 +67,36 @@ val place
                 ),
         )
 
-val fare
-    get() =
-        Fare(
-            estimated = false,
-            parts =
-                listOf(
+fun OperatorVehicle.toFare(): Fare =
+    Fare(
+        estimated = false,
+        parts =
+            listOf(
+                FarePart(
+                    amount = price,
+                    amountExVat = price * 0.8F,
+                    currencyCode = "NOK",
+                    vatRate = 25.00F,
+                    vatCountryCode = "NO",
+                    type = FarePart.Type.FIXED,
+                ),
+            ) +
+                perMinPricing.map {
                     FarePart(
-                        amount = 3.125F,
-                        amountExVat = 2.5F,
+                        amount = it.rate,
+                        amountExVat = it.rate * 0.8F,
                         currencyCode = "NOK",
                         vatRate = 25.00F,
                         vatCountryCode = "NO",
                         type = FarePart.Type.FLEX,
                         unitType = FarePart.UnitType.MINUTE,
-                        units = 1F,
-                        scaleFrom = 0F,
+                        units = it.interval.toFloat(),
+                        scaleFrom = it.start.toFloat(),
+                        scaleTo = it.end?.toFloat(),
                         scaleType = FarePart.ScaleType.MINUTE,
-                    ),
-                ),
-        )
+                    )
+                },
+    )
 
 fun finalFare(amount: Float = 50.00F): Fare =
     Fare(

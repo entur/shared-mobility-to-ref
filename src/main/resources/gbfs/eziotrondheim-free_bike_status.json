@@ -16,6 +16,7 @@
         },
         "vehicle_type_id": "YEZ:VehicleType:1",
         "current_range_meters": 48800.0,
+        "current_fuel_percent": 0.87,
         "pricing_plan_id": "YEZ:PricingPlan:5"
       }
     ]
